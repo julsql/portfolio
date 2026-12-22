@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { SITE_LINKS } from "../data/projects";
 import html from "../../index.html?raw";
 import robots from "../../public/robots.txt?raw";
 import sitemapXml from "../../public/sitemap.xml?raw";
@@ -54,6 +55,11 @@ describe("index.html SEO metadata", () => {
     const data = JSON.parse(raw);
     const types = data["@graph"].map((n: { "@type": string }) => n["@type"]);
     expect(types).toEqual(expect.arrayContaining(["Person", "WebSite"]));
+  });
+
+  it("links every project website in the served HTML, without JavaScript", () => {
+    const hrefs = [...doc.querySelectorAll("noscript a")].map((a) => a.getAttribute("href"));
+    for (const { url } of SITE_LINKS) expect(hrefs).toContain(url);
   });
 
   it("ships robots.txt and sitemap.xml pointing at the canonical host", () => {

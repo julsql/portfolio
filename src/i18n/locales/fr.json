@@ -207,7 +207,15 @@
     },
     "lilianastrade": {
       "tagline": "Gérer ses collections Magic",
-      "description": "Application Symfony pour gérer collections et decks de cartes Magic: The Gathering. Gestion multi-utilisateurs, déploiement automatisé avec Deployer."
+      "description": "Application Symfony pour gérer collections et decks de cartes Magic: The Gathering. Gestion multi-utilisateurs, déployée avec Docker."
+    },
+    "flowpedia": {
+      "tagline": "Wikipédia façon réseau social",
+      "description": "Fil d'articles Wikipédia à faire défiler comme sur un réseau social : on aime, on partage et on rebondit de sujet en sujet grâce aux liens dans le texte. App Expo (iOS, Android, web) et API NestJS, interface bilingue."
+    },
+    "mesure-du-temps": {
+      "tagline": "La mesure du temps dans l'Antiquité",
+      "description": "Site statique issu d'un TPE de première S sur les calendriers, gnomons, cadrans solaires et clepsydres de l'Antiquité. HTML et CSS uniquement, avec un quiz corrigé sans JavaScript."
     },
     "jimi": {
       "tagline": "Assistant d'agenda par chat (LLM)",

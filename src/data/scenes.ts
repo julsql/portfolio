@@ -38,6 +38,8 @@ const overworld: Scene = {
     { x: 7, y: 10, kind: "project", ref: "exif-tools" },
     { x: 11, y: 11, kind: "project", ref: "speciarium" },
     { x: 16, y: 11, kind: "project", ref: "jimi" },
+    { x: 17, y: 7, kind: "project", ref: "flowpedia" },
+    { x: 9, y: 5, kind: "project", ref: "mesure-du-temps" },
     { x: 6, y: 7, kind: "npc", ref: "sage" },
     { x: 3, y: 5, kind: "sword", ref: "sword" },
     {

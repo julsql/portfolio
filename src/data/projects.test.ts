@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { CASTLES, projectById, PROJECTS } from "./projects";
+import { CASTLES, projectById, PROJECTS, SITE_LINKS } from "./projects";
 import fr from "../i18n/locales/fr.json";
 import en from "../i18n/locales/en.json";
 
 describe("projects data", () => {
   it("contains the curated production projects with unique ids", () => {
-    // 12 repos, but JIMI groups its API + App into a single landmark → 11.
-    expect(PROJECTS).toHaveLength(11);
-    expect(new Set(PROJECTS.map((p) => p.id)).size).toBe(11);
+    // JIMI groups its API + App into a single landmark.
+    expect(PROJECTS).toHaveLength(13);
+    expect(new Set(PROJECTS.map((p) => p.id)).size).toBe(13);
   });
 
   it("always has a repo url and a non-empty tech stack", () => {
@@ -35,6 +35,23 @@ describe("projects data", () => {
       expect(dict[p.id]?.tagline?.length).toBeGreaterThan(0);
       expect(dict[p.id]?.description?.length).toBeGreaterThan(0);
     }
+  });
+});
+
+describe("site links", () => {
+  it("expose every public julsql.fr website over https", () => {
+    const hosts = SITE_LINKS.map((s) => new URL(s.url));
+    expect(hosts.every((u) => u.protocol === "https:")).toBe(true);
+    expect(hosts.map((u) => u.hostname.replace(".julsql.fr", "")).sort()).toEqual([
+      "codexio",
+      "flowpedia",
+      "jimi",
+      "lilianastrade",
+      "mesure-du-temps",
+      "rimbot",
+      "speciarium",
+      "thecode",
+    ]);
   });
 });
 
