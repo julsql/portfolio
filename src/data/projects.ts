@@ -1,7 +1,7 @@
 import type { Castle, Project } from "../types";
 
 /**
- * The 12 production projects, curated from JulSql's "🧨 In production"
+ * The production projects, curated from JulSql's "🧨 In production"
  * starred list. Projects with a `group` live inside a castle (see CASTLES
  * and scenes.ts); the rest are standalone landmarks on the overworld.
  */
@@ -13,7 +13,7 @@ export const PROJECTS: Project[] = [
     category: "web",
     icon: "📚",
     tech: ["Django", "Python", "Hexagonal", "Docker"],
-    liveUrl: "http://codexio.julsql.fr",
+    liveUrl: "https://codexio.julsql.fr",
     repoUrl: "https://github.com/julsql/codexio",
   },
   {
@@ -22,7 +22,7 @@ export const PROJECTS: Project[] = [
     category: "web",
     icon: "🪶",
     tech: ["Flask", "React", "PostgreSQL", "Docker", "CI/CD"],
-    liveUrl: "http://rimbot.julsql.fr",
+    liveUrl: "https://rimbot.julsql.fr",
     repoUrl: "https://github.com/julsql/rimbot",
   },
   {
@@ -39,9 +39,19 @@ export const PROJECTS: Project[] = [
     name: "Liliana's Trade",
     category: "web",
     icon: "🃏",
-    tech: ["Symfony", "PHP", "Doctrine", "Deployer"],
-    liveUrl: "http://lilianastrade.h.minet.net",
+    tech: ["Symfony", "PHP", "Doctrine", "Docker"],
+    liveUrl: "https://lilianastrade.julsql.fr",
     repoUrl: "https://github.com/julsql/lilianastrade",
+  },
+
+  {
+    id: "mesure-du-temps",
+    name: "La mesure du temps",
+    category: "web",
+    icon: "⏳",
+    tech: ["HTML", "CSS", "nginx"],
+    liveUrl: "https://mesure-du-temps.julsql.fr",
+    repoUrl: "https://github.com/julsql/mesure-du-temps",
   },
 
   // ── Apps realm ───────────────────────────────────────────────────────────
@@ -58,6 +68,16 @@ export const PROJECTS: Project[] = [
       { kind: "code", labelKey: "code_api", url: "https://github.com/julsql/jimi_api" },
       { kind: "code", labelKey: "code_app", url: "https://github.com/julsql/jimi_app" },
     ],
+  },
+
+  {
+    id: "flowpedia",
+    name: "Flowpedia",
+    category: "app",
+    icon: "🌊",
+    tech: ["React Native", "Expo", "NestJS", "TypeScript"],
+    liveUrl: "https://flowpedia.julsql.fr",
+    repoUrl: "https://github.com/julsql/flowpedia",
   },
 
   // ── Tools realm ──────────────────────────────────────────────────────────
@@ -165,6 +185,15 @@ export const CASTLES: Castle[] = [
     ],
   },
 ];
+
+/**
+ * Public julsql.fr website of each project that has one. Rendered as plain `<a href>` links so
+ * search engines can follow them (mirrored in the `<noscript>` block of index.html).
+ */
+export const SITE_LINKS: { name: string; url: string }[] = PROJECTS.flatMap((p) => {
+  const url = p.liveUrl ?? p.links?.find((l) => l.kind === "demo")?.url;
+  return url ? [{ name: p.name, url }] : [];
+});
 
 export const projectById = (id: string): Project | undefined => PROJECTS.find((p) => p.id === id);
 

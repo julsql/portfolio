@@ -23,7 +23,7 @@
 - **3 royaumes** : 🏰 Sites web · 🗿 Applications · 🪙 Outils.
 - **Vue liste** alternative (accessible, mobile, SEO) via le bouton 📜.
 - **i18n FR/EN** avec détection automatique de la langue (`react-i18next`).
-- **12 projets** issus de ma liste GitHub starred « 🧨 In production ».
+- **Mes projets en production**, avec un lien direct vers chaque site dès l'écran titre.
 
 ## 🛠️ Stack
 
@@ -68,7 +68,7 @@ fallback SPA, gzip et cache des assets fingerprintés).
 src/
 ├── components/      # TitleScreen, Overworld, Hero, ProjectModal, ListView, Hud, Legend, TouchControls
 ├── data/
-│   ├── projects.ts  # les 12 projets + leur position sur la carte
+│   ├── projects.ts  # les projets et leurs liens publics
 │   └── map.ts       # génération de la grille de tuiles
 ├── hooks/
 │   └── useMovement.ts  # déplacement du héros + collisions + ouverture des projets
