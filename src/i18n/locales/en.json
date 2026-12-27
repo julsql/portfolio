@@ -174,7 +174,7 @@
   },
   "list": {
     "title": "My production projects",
-    "intro": "12 deployed and maintained projects. Click a card to explore."
+    "intro": "My deployed and maintained projects. Click a card to explore."
   },
   "footer": {
     "made": "Designed and coded by JulSql",
@@ -219,7 +219,7 @@
     },
     "jimi": {
       "tagline": "Chat-driven calendar assistant (LLM)",
-      "description": "A chat-driven calendar assistant. The Spring Boot 3 backend extracts an event from a natural-language message (\"plan a meeting tomorrow at 2pm\") via an LLM and CRUDs it in a MariaDB database. The Expo / React Native client runs on iOS, Android and Web; a schedule page reads straight from the database, with no risk of hallucination. The Android app is published on the Play Store."
+      "description": "A chat-driven calendar assistant. The Spring Boot backend has an LLM extract an event from a natural-language message (\"plan a meeting tomorrow at 2pm\") and saves it to Google Calendar, Outlook or CalDAV; every edit or deletion asks for confirmation. The Expo / React Native app runs on iOS, Android and Web."
     },
     "thecode-apple": {
       "tagline": "TheCode for iOS & macOS",
@@ -236,6 +236,10 @@
     "thecode-cli": {
       "tagline": "TheCode on the command line",
       "description": "The Python CLI version of TheCode, sharing the same logic as the extension and website. Pip install, scriptable output, MIT license, tests and CodeQL in CI."
+    },
+    "disk-inventory": {
+      "tagline": "Keep track of files across your drives",
+      "description": "A desktop app for macOS (Swift) and Windows (C# / WPF) that catalogues external drives in a SQLite database, to spot copies, duplicates and files with no backup, even when a drive is unplugged. Drive-to-drive copies are verified with SHA-256."
     },
     "exif-tools": {
       "tagline": "View and edit photo EXIF",

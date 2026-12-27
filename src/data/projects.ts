@@ -60,13 +60,22 @@ export const PROJECTS: Project[] = [
     name: "JIMI",
     category: "app",
     icon: "🤖",
-    tech: ["Spring Boot 3", "React Native", "Expo", "MariaDB", "LLM"],
-    repoUrl: "https://github.com/julsql/jimi_api",
+    tech: ["Spring Boot 4", "React Native", "Expo", "MariaDB", "LLM"],
+    repoUrl: "https://github.com/julsql/jimi",
     links: [
       { kind: "live", labelKey: "api", url: "https://jimi-api.julsql.fr/swagger-ui/index.html#/" },
       { kind: "demo", labelKey: "app", url: "https://jimi.julsql.fr" },
-      { kind: "code", labelKey: "code_api", url: "https://github.com/julsql/jimi_api" },
-      { kind: "code", labelKey: "code_app", url: "https://github.com/julsql/jimi_app" },
+      {
+        kind: "store",
+        labelKey: "appstore",
+        url: "https://apps.apple.com/app/jimi-the-chatbot/id6764839053",
+      },
+      {
+        kind: "store",
+        labelKey: "playstore",
+        url: "https://play.google.com/store/apps/details?id=fr.tsp.jimithechatbot",
+      },
+      { kind: "code", labelKey: "code", url: "https://github.com/julsql/jimi" },
     ],
   },
 
@@ -95,6 +104,23 @@ export const PROJECTS: Project[] = [
         url: "https://github.com/julsql/exif-tools/releases/latest",
       },
       { kind: "code", labelKey: "code", url: "https://github.com/julsql/exif-tools" },
+    ],
+  },
+
+  {
+    id: "disk-inventory",
+    name: "Disk Inventory",
+    category: "tool",
+    icon: "💾",
+    tech: ["Swift", "SwiftUI", "C#", "WPF", "SQLite"],
+    repoUrl: "https://github.com/julsql/disk-inventory",
+    links: [
+      {
+        kind: "store",
+        labelKey: "download",
+        url: "https://github.com/julsql/disk-inventory/releases/latest",
+      },
+      { kind: "code", labelKey: "code", url: "https://github.com/julsql/disk-inventory" },
     ],
   },
 

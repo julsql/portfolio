@@ -219,7 +219,7 @@
     },
     "jimi": {
       "tagline": "Assistant d'agenda par chat (LLM)",
-      "description": "Assistant de calendrier piloté par chat. Le backend Spring Boot 3 extrait l'événement d'un message en langage naturel (« planifie une réunion demain à 14h ») via un LLM et le CRUD en base MariaDB. L'app cliente Expo / React Native tourne sur iOS, Android et Web ; une page planning lit directement la base, sans risque d'hallucination. App Android publiée sur le Play Store."
+      "description": "Assistant de calendrier piloté par chat. Le backend Spring Boot fait extraire par un LLM l'événement d'un message en langage naturel (« planifie une réunion demain à 14h ») et l'enregistre dans Google Calendar, Outlook ou CalDAV ; toute modification ou suppression demande confirmation. L'app Expo / React Native tourne sur iOS, Android et Web."
     },
     "thecode-apple": {
       "tagline": "TheCode pour iOS & macOS",
@@ -236,6 +236,10 @@
     "thecode-cli": {
       "tagline": "TheCode en ligne de commande",
       "description": "Version CLI Python de TheCode, partageant la même logique que l'extension et le site. Installation pip, sortie scriptable, licence MIT, tests et CodeQL en CI."
+    },
+    "disk-inventory": {
+      "tagline": "Retrouver ses fichiers sur ses disques",
+      "description": "Application de bureau pour macOS (Swift) et Windows (C# / WPF) qui inventorie des disques externes dans une base SQLite, pour repérer copies, doublons et fichiers non sauvegardés, même disque débranché. Copie vérifiée par SHA-256 d'un disque à l'autre."
     },
     "exif-tools": {
       "tagline": "Visualiser et éditer les EXIF",
