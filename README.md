@@ -1,103 +1,114 @@
 # JulSql — Portfolio 🗡️
 
-> Portfolio interactif **façon Zelda (NES)** : explore un overworld pixel-art où chaque
-> projet en production est un lieu à découvrir. Bilingue **FR / EN**, React + TypeScript + Vite.
+> Interactive **Zelda-like (NES)** portfolio: explore a pixel-art overworld where each project in
+> production is a place to discover. Bilingual **FR / EN**, React + TypeScript + Vite.
 
 [![Tests](https://github.com/julsql/portfolio/actions/workflows/tests.yml/badge.svg)](https://github.com/julsql/portfolio/actions/workflows/tests.yml)
-![React](https://img.shields.io/badge/React-18-61dafb?logo=react&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-5-646cff?logo=vite&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61dafb?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-7-3178c6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
 
-## 📸 Aperçu
+## 📸 Preview
 
 <p align="center">
-  <img src="docs/screenshots/title.png" alt="Écran titre" width="49%">
-  <img src="docs/screenshots/overworld.png" alt="Overworld explorable" width="49%">
+  <img src="docs/screenshots/title.png" alt="Title screen" width="49%">
+  <img src="docs/screenshots/overworld.png" alt="Explorable overworld" width="49%">
 </p>
 
-## ✨ Concept
+## ✨ Features
 
-- **Overworld explorable** : déplace ton héros (flèches / ZQSD / WASD, ou croix tactile).
-  Marche sur un lieu pour ouvrir la fiche du projet (interaction « bump » à la Zelda).
-- **3 royaumes** : 🏰 Sites web · 🗿 Applications · 🪙 Outils.
-- **Vue liste** alternative (accessible, mobile, SEO) via le bouton 📜.
-- **i18n FR/EN** (`react-i18next`) : langue du navigateur (français à défaut), forcée par `?lang=fr` ou `?lang=en`.
-- **Mes projets en production**, avec un lien direct vers chaque site dès l'écran titre.
+- **Explorable overworld**: move your hero (arrows / ZQSD / WASD, or the touch D-pad). Walk onto a
+  place to open the project card (Zelda-like "bump" interaction).
+- **3 realms**: 🏰 Websites · 🗿 Applications · 🪙 Tools.
+- Alternative **list view** (accessible, mobile, SEO) through the 📜 button.
+- **FR/EN i18n** (`react-i18next`): browser language (French by default), forced with `?lang=fr` or
+  `?lang=en`.
+- **My projects in production**, with a direct link to each site from the title screen.
 
 ## 🛠️ Stack
 
-| Couche       | Techno                                  |
-| ------------ | --------------------------------------- |
-| UI           | React 18 + TypeScript                   |
-| Build        | Vite 5                                   |
-| i18n         | i18next + react-i18next                  |
-| Tests        | Vitest + Testing Library                 |
-| Style        | CSS pur (pixel-art, polices NES)         |
-| Prod         | Docker (multi-stage) → nginx             |
+| Layer      | Technology                            |
+| ---------- | ------------------------------------- |
+| UI         | React 19 + TypeScript                 |
+| Build      | Vite 8                                |
+| i18n       | i18next + react-i18next               |
+| Tests      | Vitest + Testing Library              |
+| Style      | Plain CSS (pixel art, NES fonts)      |
+| Production | Docker (multi-stage) → nginx          |
 
-## 🚀 Développement
+## 🚀 Getting started
+
+Prerequisites: Node.js and npm (CI and the Docker image use Node 26).
 
 ```bash
+git clone https://github.com/julsql/portfolio.git
+cd portfolio
 npm install
 npm run dev        # http://localhost:5173
 ```
 
-Autres scripts :
+Other scripts:
 
 ```bash
-npm run test       # tests unitaires (Vitest)
-npm run build      # build de production dans dist/
-npm run preview    # prévisualise le build
-npm run format     # Prettier (100 colonnes)
+npm run test       # unit tests (Vitest)
+npm run test:watch # unit tests in watch mode
+npm run build      # type check + production build into dist/
+npm run preview    # preview the build
+npm run format     # Prettier
 ```
+
+No environment variables are needed.
 
 ## 🐳 Docker
 
 ```bash
-# Build + run en local (sert le site sur http://localhost:8011)
+# Build and run locally (serves the site on http://localhost:8011)
 docker compose -f docker-compose-local.yml up --build
 ```
 
-L'image est multi-stage : Node build le site statique, puis nginx le sert (avec
-fallback SPA, gzip et cache des assets fingerprintés).
+The image is multi-stage: Node builds the static site, then nginx serves it (with SPA fallback, gzip
+and caching of fingerprinted assets).
 
 ## 📦 Architecture
 
 ```
 src/
-├── components/      # TitleScreen, Overworld, Hero, ProjectModal, ListView, Hud, Legend, TouchControls
+├── audio/           # sound.ts: sound engine and event → file mapping
+├── components/      # TitleScreen, SceneView, Hero, ProjectModal, ListView, Hud, TouchControls…
 ├── data/
-│   ├── projects.ts  # les projets et leurs liens publics
-│   └── map.ts       # génération de la grille de tuiles
+│   ├── projects.ts  # the projects, the castles and their public links
+│   ├── scenes.ts    # the scenes: tiles, landmarks, enemies
+│   ├── map.ts       # tile grid generation
+│   └── sprites.ts   # sprite URLs (public/sprites/)
 ├── hooks/
-│   └── useMovement.ts  # déplacement du héros + collisions + ouverture des projets
-├── i18n/            # config + locales fr.json / en.json
+│   └── useMovement.ts  # hero movement + collisions + opening projects
+├── i18n/            # config + fr.json / en.json locales
 ├── styles/          # global.css + zelda.css
 └── types/
 ```
 
-Ajouter un projet = une entrée dans `src/data/projects.ts` (avec sa position `pos`)
-et ses textes dans `src/i18n/locales/{fr,en}.json` sous la clé `projects.<id>`.
+Adding a project = an entry in `src/data/projects.ts`, a landmark in a scene (`src/data/scenes.ts`)
+and its texts in `src/i18n/locales/{fr,en}.json` under the `projects.<id>` key.
 
 ## 🤖 CI/CD
 
-- **`tests.yml`** : à chaque push / PR → lint, tests Vitest, build, build de l'image Docker.
-- **`docker.yml`** : sur `main`, build & push de l'image sur **GHCR**
-  (`ghcr.io/julsql/portfolio:latest`). C'est le seul artefact produit par la CI ;
-  elle ne touche jamais au cluster.
+- **`tests.yml`**: on every pull request and push to `main` → Vitest tests, build, Docker image build.
+- **`docker.yml`**: on `main`, builds and pushes the image to **GHCR**
+  (`ghcr.io/julsql/portfolio:latest`). It is the only artefact produced by CI, which never touches
+  the cluster.
 
-Le site tourne sur **k3s**. Le déploiement est automatique : après le push, la CI
-notifie le serveur (webhook Keel), qui met à jour ses pods. Pas de SSH ni de
-`kubectl` manuel. Les manifests vivent dans le repo privé **`k3s-manifests`**.
+The site runs on **k3s**. Deployment is automatic: after the push, CI notifies the server (Keel
+webhook), which updates its pods. No manual SSH or `kubectl`. The manifests live in the private
+**`k3s-manifests`** repository.
 
-## 🎵 Crédits sons
+## 🎵 Sound credits
 
-Tous les effets sonores (`public/sound/*.wav`) sont fournis par
-**HelpTheWretched** — [noproblo.dayjo.org/zeldasounds](https://noproblo.dayjo.org/zeldasounds/) —
-issus de **The Legend of Zelda: Ocarina of Time**. Voir `src/audio/sound.ts` pour
-le mapping complet `événement → fichier`.
+All sound effects (`public/sound/*.wav`) are provided by **HelpTheWretched** —
+[noproblo.dayjo.org/zeldasounds](https://noproblo.dayjo.org/zeldasounds/) — and come from
+**The Legend of Zelda: Ocarina of Time**. See `src/audio/sound.ts` for the full `event → file`
+mapping, and [SOUNDS.md](SOUNDS.md) for the catalogue.
 
-## 👤 Auteur
+## 👤 Author
 
-**JulSql** — développeur web fullstack · [github.com/julsql](https://github.com/julsql)
+**JulSql** — fullstack web developer · [github.com/julsql](https://github.com/julsql)
