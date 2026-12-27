@@ -22,7 +22,7 @@
   Marche sur un lieu pour ouvrir la fiche du projet (interaction « bump » à la Zelda).
 - **3 royaumes** : 🏰 Sites web · 🗿 Applications · 🪙 Outils.
 - **Vue liste** alternative (accessible, mobile, SEO) via le bouton 📜.
-- **i18n FR/EN** avec détection automatique de la langue (`react-i18next`).
+- **i18n FR/EN** (`react-i18next`) : langue du navigateur (français à défaut), forcée par `?lang=fr` ou `?lang=en`.
 - **Mes projets en production**, avec un lien direct vers chaque site dès l'écran titre.
 
 ## 🛠️ Stack
