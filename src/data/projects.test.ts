@@ -6,8 +6,8 @@ import en from "../i18n/locales/en.json";
 describe("projects data", () => {
   it("contains the curated production projects with unique ids", () => {
     // JIMI groups its API + App into a single landmark.
-    expect(PROJECTS).toHaveLength(13);
-    expect(new Set(PROJECTS.map((p) => p.id)).size).toBe(13);
+    expect(PROJECTS).toHaveLength(14);
+    expect(new Set(PROJECTS.map((p) => p.id)).size).toBe(14);
   });
 
   it("always has a repo url and a non-empty tech stack", () => {
