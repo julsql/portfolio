@@ -87,14 +87,8 @@ Docker multi-stage (Node build → nginx). CI GitHub Actions :
   + tag `sha-<long>`). C'est le **seul** artefact produit par la CI ; elle ne touche
   pas au cluster.
 
-Le site tourne sur **k3s** (VPS OVH `julsql-vps`, manifests dans `~/dev/server/k3s/`,
-namespace `portfolio`, sert `portfolio.julsql.fr` + `julsql.fr`). La CI ne fait que
-pousser l'image : c'est **Keel** (installé sur le cluster, cf. `~/dev/server/k3s/keel.yaml`)
-qui poll GHCR et **redéploie automatiquement** dès que le digest de `:latest` change —
-grâce aux annotations `keel.sh/*` sur le Deployment (`portfolio.yaml`).
-
-> Le workflow historique `deploy.yml` (SSH `git pull` + `docker-compose up`) et le port
-> `8011` ont disparu avec la migration docker-compose → k3s.
+L'image publiée est déployée automatiquement. La configuration d'hébergement n'est pas versionnée
+dans ce dépôt public.
 
 ## Style commits
 
