@@ -70,25 +70,9 @@ docker compose -f docker-compose-local.yml up --build
 The image is multi-stage: Node builds the static site, then nginx serves it (with SPA fallback, gzip
 and caching of fingerprinted assets).
 
-## 📦 Architecture
+## 📦 Adding a project
 
-```
-src/
-├── audio/           # sound.ts: sound engine and event → file mapping
-├── components/      # TitleScreen, SceneView, Hero, ProjectModal, ListView, Hud, TouchControls…
-├── data/
-│   ├── projects.ts  # the projects, the castles and their public links
-│   ├── scenes.ts    # the scenes: tiles, landmarks, enemies
-│   ├── map.ts       # tile grid generation
-│   └── sprites.ts   # sprite URLs (public/sprites/)
-├── hooks/
-│   └── useMovement.ts  # hero movement + collisions + opening projects
-├── i18n/            # config + fr.json / en.json locales
-├── styles/          # global.css + zelda.css
-└── types/
-```
-
-Adding a project = an entry in `src/data/projects.ts`, a landmark in a scene (`src/data/scenes.ts`)
+A project is an entry in `src/data/projects.ts`, a landmark in a scene (`src/data/scenes.ts`)
 and its texts in `src/i18n/locales/{fr,en}.json` under the `projects.<id>` key.
 
 ## 🤖 CI/CD
